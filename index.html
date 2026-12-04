@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayCourt Gunung Pati — Informasi & Sewa Lapangan Olahraga Semarang</title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            volt: '#a3e635'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar dan animasi halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full glass-nav bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo Brand -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M2 9h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H2" />
+              <path d="M22 9h-2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Play<span class="text-brand-500">Court</span></span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400 border border-brand-500/20">Gunungpati</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none">Direktori & Sewa Lapangan Olahraga</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#beranda" class="hover:text-brand-500 transition-colors">Beranda</a>
+          <a href="#lapangan" class="hover:text-brand-500 transition-colors">Daftar Lapangan (11)</a>
+          <a href="#booking" class="hover:text-brand-500 transition-colors">Hitung Tarif & Booking</a>
+          <a href="#kontak" class="hover:text-brand-500 transition-colors">Kontak & Lokasi</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Tombol Riwayat Booking -->
+          <button onclick="openHistoryModal()" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Catatan Booking Saya">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+            <span id="booking-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Toggle Tema Gelap/Terang -->
+          <button id="theme-toggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Ganti Tema">
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </button>
+
+          <!-- CTA Booking -->
+          <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-md shadow-brand-600/25 transition-all active:scale-95">
+            <span>Pesan Lapangan</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-col gap-2 text-sm font-medium">
+          <a href="#beranda" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
+          <a href="#lapangan" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Daftar Lapangan (11)</a>
+          <a href="#booking" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Hitung Tarif & Booking</a>
+          <a href="#kontak" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Kontak & Lokasi</a>
+          <a href="#booking" onclick="toggleMobileMenu()" class="mt-1 px-4 py-3 rounded-xl bg-brand-600 text-white text-center font-semibold">Pesan Lapangan Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative overflow-hidden bg-slate-900 text-white pt-12 pb-20 sm:pt-20 sm:pb-28">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-brand-600/30 via-slate-900 to-slate-950"></div>
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium text-brand-300">
+            <span class="w-2 h-2 rounded-full bg-volt"></span>
+            <span>Kecamatan Gunungpati, Kota Semarang, Jawa Tengah</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
+            Sewa Lapangan di <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-volt">PlayCourt</span> Gunungpati
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Temukan informasi lokasi, harga sewa resmi, dan kontak pengelola lapangan Futsal, Mini Soccer, Lapangan Bola, serta Badminton di kawasan Gunungpati dalam satu platform.
+          </p>
+
+          <!-- Quick Filter Search Bar -->
+          <div class="p-3 sm:p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md shadow-2xl">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">Jenis Lapangan</label>
+                <select id="hero-sport-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="all">Semua Jenis (11)</option>
+                  <option value="Futsal">Futsal (3)</option>
+                  <option value="Mini Soccer">Mini Soccer (1)</option>
+                  <option value="Lapangan bola">Lapangan bola (1)</option>
+                  <option value="Badminton">Badminton (6)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-1">Tanggal Main</label>
+                <input type="date" id="hero-date-input" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div class="flex items-end">
+                <button onclick="applyHeroSearch()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-500 to-emerald-600 hover:from-brand-400 hover:to-emerald-500 text-slate-950 font-bold text-sm shadow-lg shadow-brand-500/30 transition-all active:scale-95 flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <span>Lihat Lapangan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Highlight (Hanya Data Faktual) -->
+          <div class="grid grid-cols-3 gap-4 pt-2 border-t border-white/10">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">11 Lokasi</p>
+              <p class="text-xs sm:text-sm text-slate-400">Wilayah Gunungpati</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-brand-400">4 Jenis</p>
+              <p class="text-xs sm:text-sm text-slate-400">Futsal, Mini Soccer, Bola, Badminton</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-volt">Direct</p>
+              <p class="text-xs sm:text-sm text-slate-400">Kontak Pengelola Resmi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-800 group">
+            <img 
+              src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x650/064e3b/a7f3d0?text=PlayCourt+Gunungpati';"
+              alt="Lapangan Olahraga PlayCourt Gunungpati" 
+              class="w-full h-[360px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+            
+            <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-white/15">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-400">
+                  <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                  DIREKTORI LAPANGAN GUNUNGPATI
+                </span>
+              </div>
+              <p class="text-sm font-semibold text-white">Sekaran • Ngijo • Cepoko • Pongangan • Sukorejo • Ampel Gading • Plalangan</p>
+              <div class="mt-3 flex items-center justify-between">
+                <span class="text-xs text-slate-300">Tarif transparan sesuai pengelola</span>
+                <a href="#lapangan" class="text-xs font-bold text-brand-400 hover:text-brand-300 underline underline-offset-4">Lihat Daftar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAFTAR LAPANGAN SECTION ==================== -->
+  <section id="lapangan" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Informasi Lengkap</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Daftar Lapangan di Gunungpati</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+          Pilih kategori olahraga atau cari berdasarkan nama lapangan maupun kelurahan di Kecamatan Gunungpati.
+        </p>
+      </div>
+
+      <!-- Search Input -->
+      <div class="w-full lg:w-80">
+        <input 
+          type="text" 
+          id="court-search-input" 
+          oninput="renderCourts()" 
+          placeholder="Cari nama lapangan / kelurahan..." 
+          class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+        />
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="category-filters" class="flex flex-wrap gap-2 mb-8">
+      <button data-filter="all" onclick="filterCourts('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">
+        Semua (11)
+      </button>
+      <button data-filter="Futsal" onclick="filterCourts('Futsal')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+        Futsal (3)
+      </button>
+      <button data-filter="Mini Soccer" onclick="filterCourts('Mini Soccer')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+        Mini Soccer (1)
+      </button>
+      <button data-filter="Lapangan bola" onclick="filterCourts('Lapangan bola')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+        Lapangan bola (1)
+      </button>
+      <button data-filter="Badminton" onclick="filterCourts('Badminton')" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all">
+        Badminton (6)
+      </button>
+    </div>
+
+    <!-- Grid Cards Lapangan (Diisi dinamis oleh JS) -->
+    <div id="courts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- ==================== BOOKING & KALKULATOR TARIF ==================== -->
+  <section id="booking" class="py-16 sm:py-24 bg-slate-100/80 dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Simulasi Biaya & Reservasi</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Hitung Tarif & Form Pemesanan</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">
+          Pilih lapangan, tanggal main, dan jam/sesi untuk menghitung rincian biaya sesuai tarif resmi lapangan, lalu kirim format booking langsung ke nomor HP pengelola.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Kolom Kiri: Pemilihan Lapangan, Tanggal & Slot Jam/Sesi -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl space-y-6">
+          
+          <!-- Step 1 & 2: Pilih Lapangan & Tanggal -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="booking-court-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">1. Pilih Lapangan</label>
+              <select id="booking-court-select" onchange="handleBookingConfigChange()" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <!-- Diisi oleh JS -->
+              </select>
+            </div>
+            <div>
+              <label for="booking-date-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">2. Pilih Tanggal Main</label>
+              <input type="date" id="booking-date-input" onchange="handleBookingConfigChange()" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+
+          <!-- Info Lapangan Terpilih -->
+          <div id="selected-court-banner" class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800/60 space-y-2">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="banner-court-type" class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-[11px] font-bold">Futsal</span>
+                  <span id="banner-day-type" class="px-2.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold">Weekday</span>
+                </div>
+                <p id="banner-court-name" class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg mt-1">Buana Futsal</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Nomor HP Pengelola</span>
+                <span id="banner-court-phone" class="text-sm font-mono font-bold text-brand-600 dark:text-brand-400">083185835530</span>
+              </div>
+            </div>
+            <p id="banner-court-location" class="text-xs text-slate-600 dark:text-slate-300">Lokasi: Sekaran, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50229.</p>
+            <div class="pt-2 border-t border-brand-200/70 dark:border-brand-800/50 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Ketentuan Harga:</span>
+              <span id="banner-court-price" class="text-xs sm:text-sm font-extrabold text-brand-700 dark:text-brand-300">Weekday: Rp150.000/jam • Weekend: Rp195.000/jam</span>
+            </div>
+          </div>
+
+          <!-- Step 3: Grid Slot Waktu / Sesi -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <label id="slot-section-label" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">3. Pilih Jam Main (Klik untuk Memilih)</label>
+              <div class="flex items-center gap-3 text-xs">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600"></span> Belum Dipilih</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span> Dipilih</span>
+              </div>
+            </div>
+
+            <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
+              <!-- Diisi oleh JS -->
+            </div>
+            <p id="slot-helper-note" class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">
+              *Ketersediaan jadwal aktual dikonfirmasi langsung melalui nomor HP pengelola lapangan saat pemesanan dikirim.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Ringkasan & Form Data Pemesan -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center text-sm font-bold">4</span>
+            Data Pemesan & Rincian Biaya
+          </h3>
+
+          <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Pemesan / Nama Tim *</label>
+              <input type="text" id="customer-name" required placeholder="Masukkan nama pemesan atau tim" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nomor HP / WhatsApp Pemesan *</label>
+              <input type="tel" id="customer-phone" required placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="booking-notes" placeholder="Catatan untuk pengelola lapangan (opsional)" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <!-- Rincian Biaya -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2 text-sm">
+              <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                <span>Pilihan Waktu:</span>
+                <span id="summary-slots" class="font-semibold text-slate-900 dark:text-white text-right">Belum dipilih</span>
+              </div>
+              <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                <span>Jumlah:</span>
+                <span id="summary-duration" class="font-semibold text-slate-900 dark:text-white">0</span>
+              </div>
+              <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                <span class="font-bold text-slate-900 dark:text-white">Estimasi Total Sewa</span>
+                <span id="summary-total" class="text-xl font-black text-brand-600 dark:text-brand-400">Rp0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-500 hover:to-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/30 transition-all active:scale-98 flex items-center justify-center gap-2">
+              <span>Buat Ringkasan & Hubungi Pengelola</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DIREKTORI KONTAK & LOKASI LENGKAP ==================== -->
+  <section id="kontak" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Direktori Kontak Resmi</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Alamat & Nomor HP Pengelola Lapangan</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+        Daftar ringkas alamat/lokasi dan nomor HP pengelola dari seluruh 11 lapangan di wilayah Gunungpati.
+      </p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+              <th class="py-4 px-5">Nama Lapangan</th>
+              <th class="py-4 px-5">Jenis</th>
+              <th class="py-4 px-5">Lokasi / Alamat</th>
+              <th class="py-4 px-5">Harga Sewa</th>
+              <th class="py-4 px-5">Nomor HP</th>
+              <th class="py-4 px-5 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="directory-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+            <!-- Diisi oleh JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-black text-sm">P</div>
+        <span class="font-extrabold text-slate-900 dark:text-white">PlayCourt <span class="text-brand-500">Gunungpati</span></span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center">
+        PlayCourt Gunungpati — Informasi & Pemesanan Lapangan Olahraga di Kecamatan Gunungpati, Kota Semarang.
+      </p>
+      <div class="flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <a href="#beranda" class="hover:text-brand-500">Beranda</a>
+        <a href="#lapangan" class="hover:text-brand-500">Lapangan</a>
+        <a href="#booking" class="hover:text-brand-500">Booking</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL RINGKASAN BOOKING & WHATSAPP ==================== -->
+  <div id="ticket-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-gradient-to-r from-brand-600 to-emerald-600 p-6 text-white text-center relative">
+        <button onclick="closeTicketModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-white font-bold">✕</button>
+        <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-2">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold">Ringkasan Booking Siap!</h3>
+        <p class="text-xs text-brand-100 mt-0.5">Kirim pesan reservasi ke pengelola lapangan untuk konfirmasi jadwal</p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-700">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-slate-500 block">Kode Referensi</span>
+            <span id="modal-booking-code" class="text-lg font-mono font-black text-brand-600 dark:text-brand-400">PC-GP-0000</span>
+          </div>
+          <button onclick="copyBookingSummary()" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold hover:bg-brand-600 transition-colors">
+            Salin Pesan
+          </button>
+        </div>
+
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Pemesan / Tim</span>
+            <span id="modal-customer" class="font-bold text-slate-900 dark:text-white text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Lapangan</span>
+            <span id="modal-court" class="font-bold text-slate-900 dark:text-white text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">No. HP Pengelola</span>
+            <span id="modal-manager-phone" class="font-mono font-bold text-slate-900 dark:text-white">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Tanggal Main</span>
+            <span id="modal-date" class="font-bold text-slate-900 dark:text-white">-</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Pilihan Waktu</span>
+            <span id="modal-slots" class="font-bold text-brand-600 dark:text-brand-400 text-right">-</span>
+          </div>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <span class="font-bold">Total Tarif Sewa</span>
+            <span id="modal-total" class="text-lg font-black text-brand-600 dark:text-brand-400">Rp0</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm text-center transition-colors">
+            Kirim ke WhatsApp Pengelola ↗
+          </a>
+          <button onclick="closeTicketModal()" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs transition-colors">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RIWAYAT BOOKING ==================== -->
+  <div id="history-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Catatan Booking Saya</h3>
+          <p class="text-xs text-slate-500">Tersimpan di browser perangkat Anda</p>
+        </div>
+        <button onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="history-list" class="p-6 max-h-[60vh] overflow-y-auto space-y-3">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * Data Master 11 Lapangan di Kecamatan Gunungpati, Kota Semarang
+     * Sesuai dengan informasi resmi yang diberikan tanpa penambahan harga/fasilitas fiktif.
+     */
+    const COURTS_DATA = [
+      // 1. FUTSAL DAN MINI SOCCER (serta Lapangan bola)
+      {
+        id: 'buana-futsal',
+        name: 'Buana Futsal',
+        category: 'Futsal',
+        locationLabel: 'Lokasi',
+        location: 'Sekaran, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50229.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 150000,
+        weekendPrice: 195000,
+        priceDisplay: [
+          'Weekday: Rp150.000/jam',
+          'Weekend: Rp195.000/jam'
+        ],
+        phone: '083185835530',
+        image: 'https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/d1fae5?text=Buana+Futsal'
+      },
+      {
+        id: 'green-mini-soccer',
+        name: 'Green Mini Soccer',
+        category: 'Mini Soccer',
+        locationLabel: 'Lokasi',
+        location: 'Ngijo, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50228.',
+        pricingType: 'time_range',
+        morningPrice: 250000, // Pukul 06.00–15.00
+        eveningPrice: 350000, // Pukul 15.00–24.00
+        priceDisplay: [
+          'Pukul 06.00–15.00: Rp250.000',
+          'Pukul 15.00–24.00: Rp350.000'
+        ],
+        phone: '081227950651',
+        image: 'https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/064e3b/a7f3d0?text=Green+Mini+Soccer'
+      },
+      {
+        id: 'san-bao-lung-futsal',
+        name: 'San Bao Lung Futsal',
+        category: 'Futsal',
+        locationLabel: 'Alamat',
+        location: 'Jl. Cempaka Sari III No. 4, Sekaran, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 150000,
+        weekendPrice: 195000,
+        priceDisplay: [
+          'Weekday: Rp150.000/jam',
+          'Weekend: Rp195.000/jam'
+        ],
+        phone: '083185835530',
+        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/d1fae5?text=San+Bao+Lung+Futsal'
+      },
+      {
+        id: 'bmc-stadium-futsal',
+        name: 'BMC Stadium Futsal',
+        category: 'Futsal',
+        locationLabel: 'Alamat',
+        location: 'W9H2+776, Cepoko, Gunungpati, Kota Semarang, Jawa Tengah 50223.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 150000,
+        weekendPrice: 195000,
+        priceDisplay: [
+          'Weekday: Rp150.000/jam',
+          'Weekend: Rp195.000/jam'
+        ],
+        phone: '083185835530',
+        image: 'https://images.unsplash.com/photo-1552667466-07770ae110d0?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/065f46/d1fae5?text=BMC+Stadium+Futsal'
+      },
+      {
+        id: 'lapangan-pongangan',
+        name: 'Lapangan Pongangan',
+        category: 'Lapangan bola',
+        locationLabel: 'Lokasi',
+        location: 'Kelurahan Pongangan, Kecamatan Gunungpati, Kota Semarang, Jawa Tengah 50229.',
+        pricingType: 'flat_session',
+        sessionPrice: 250000,
+        priceDisplay: [
+          'Rp250.000/sesi'
+        ],
+        phone: '0895375433731',
+        image: 'https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/064e3b/a7f3d0?text=Lapangan+Pongangan'
+      },
+
+      // 2. BADMINTON
+      {
+        id: 'maulana-badminton',
+        name: 'Maulana',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Gang Kalimasada 2A, Sekaran, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 30000,
+        priceDisplay: [
+          'Rp30.000/jam'
+        ],
+        phone: '085643399676',
+        image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=Badminton+Maulana'
+      },
+      {
+        id: 'ena-badminton',
+        name: 'Ena',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Gang Jeruk, RT 01/RW 01, Sekaran, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 30000,
+        priceDisplay: [
+          'Rp30.000/jam'
+        ],
+        phone: '087819422404',
+        image: 'https://images.unsplash.com/photo-1613918108466-292b78a8ef95?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=Badminton+Ena'
+      },
+      {
+        id: 'graha-harida',
+        name: 'GOR Badminton Graha Harida',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Jl. Dewi Sartika Barat No. 99, Sukorejo, Gunungpati, Semarang, Jawa Tengah 50221.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 35000,
+        priceDisplay: [
+          'Rp35.000/jam'
+        ],
+        phone: '0895348289952',
+        image: 'https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=GOR+Badminton+Graha+Harida'
+      },
+      {
+        id: 'ardan-sport',
+        name: 'Ardan Sport',
+        category: 'Badminton',
+        locationLabel: 'Lokasi',
+        location: 'Ampel Gading, Gunungpati, Kota Semarang, Jawa Tengah.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 30000,
+        priceDisplay: [
+          'Rp30.000/jam'
+        ],
+        phone: '08122513168',
+        image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=Ardan+Sport'
+      },
+      {
+        id: 'malon-sport',
+        name: 'Malon Sport',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Jl. Malon No. 20, Kampung Perengsari No. 04/03, Gunungpati, Semarang, Jawa Tengah 50229.',
+        pricingType: 'weekday_weekend',
+        weekdayPrice: 25000,
+        weekendPrice: 30000,
+        priceDisplay: [
+          'Weekday: Rp25.000/jam',
+          'Weekend: Rp30.000/jam'
+        ],
+        phone: '082137036287',
+        image: 'https://images.unsplash.com/photo-1613918108466-292b78a8ef95?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=Malon+Sport'
+      },
+      {
+        id: 'wonosari-badminton',
+        name: 'Wonosari Badminton',
+        category: 'Badminton',
+        locationLabel: 'Alamat',
+        location: 'Jl. Wonosari, Plalangan, Gunungpati, Semarang, Jawa Tengah 50225.',
+        pricingType: 'flat_hour',
+        hourlyPrice: 25000,
+        priceDisplay: [
+          'Rp25.000/jam'
+        ],
+        phone: '088980817053',
+        image: 'https://images.unsplash.com/photo-1599474924187-334a4ae5bd3c?auto=format&fit=crop&w=800&q=80',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=Wonosari+Badminton'
+      }
+    ];
+
+    // Daftar Pilihan Jam (06:00 - 23:00 agar mencakup rentang 06.00-15.00 & 15.00-24.00)
+    const HOURLY_SLOTS = [
+      '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
+      '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
+      '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'
+    ];
+
+    // Pilihan Sesi untuk lapangan berbasis sesi (Lapangan Pongangan: Rp250.000/sesi)
+    const SESSION_SLOTS = [
+      'Sesi Pagi',
+      'Sesi Siang',
+      'Sesi Sore',
+      'Sesi Malam'
+    ];
+
+    // State Aplikasi
+    let state = {
+      selectedFilter: 'all',
+      selectedCourtId: COURTS_DATA[0].id,
+      selectedDate: '',
+      selectedSlots: [],
+      bookings: [],
+      lastWhatsappText: ''
+    };
+
+    /**
+     * Format Rupiah tanpa spasi berlebih sesuai penulisan user (contoh: Rp150.000)
+     */
+    function formatRupiah(amount) {
+      return 'Rp' + amount.toLocaleString('id-ID');
+    }
+
+    /**
+     * Format Nomor HP Indonesia ke format WhatsApp internasional (62...)
+     */
+    function formatPhoneToWA(phone) {
+      const cleaned = phone.replace(/\D/g, '');
+      if (cleaned.startsWith('0')) {
+        return '62' + cleaned.slice(1);
+      }
+      return cleaned;
+    }
+
+    /**
+     * Cek apakah tanggal yang dipilih merupakan Weekend (Sabtu = 6, Minggu = 0)
+     */
+    function isWeekendDate(dateStr) {
+      if (!dateStr) return false;
+      const parts = dateStr.split('-');
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const day = d.getDay();
+      return day === 0 || day === 6;
+    }
+
+    /**
+     * Hitung Harga per Slot sesuai skema tarif resmi lapangan
+     */
+    function getSlotPrice(court, slotStr, dateStr) {
+      if (court.pricingType === 'weekday_weekend') {
+        return isWeekendDate(dateStr) ? court.weekendPrice : court.weekdayPrice;
+      }
+      if (court.pricingType === 'time_range') {
+        const hour = parseInt(slotStr.split(':')[0], 10);
+        // Pukul 06.00–15.00: Rp250.000 | Pukul 15.00–24.00: Rp350.000
+        return hour < 15 ? court.morningPrice : court.eveningPrice;
+      }
+      if (court.pricingType === 'flat_session') {
+        return court.sessionPrice;
+      }
+      return court.hourlyPrice;
+    }
+
+    /**
+     * Menampilkan Notifikasi Toast
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-rose-600 text-white border-rose-500'
+        : 'bg-slate-900 dark:bg-slate-800 text-white border-brand-500/50';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl text-sm font-medium animate-fade-up ${bgClass}`;
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${type === 'error' ? 'bg-white' : 'bg-brand-400'} shrink-0"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * Inisialisasi Tanggal Hari Ini
+     */
+    function initDates() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const formattedToday = `${yyyy}-${mm}-${dd}`;
+
+      state.selectedDate = formattedToday;
+
+      const heroDate = document.getElementById('hero-date-input');
+      const bookingDate = document.getElementById('booking-date-input');
+
+      if (heroDate) {
+        heroDate.value = formattedToday;
+        heroDate.min = formattedToday;
+      }
+      if (bookingDate) {
+        bookingDate.value = formattedToday;
+        bookingDate.min = formattedToday;
+      }
+    }
+
+    /**
+     * Render Kartu Daftar Lapangan (100% Data Resmi User)
+     */
+    function renderCourts() {
+      const grid = document.getElementById('courts-grid');
+      const query = (document.getElementById('court-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = COURTS_DATA.filter(court => {
+        const matchCategory = state.selectedFilter === 'all' || court.category === state.selectedFilter;
+        const matchSearch = !query ||
+          court.name.toLowerCase().includes(query) ||
+          court.location.toLowerCase().includes(query) ||
+          court.category.toLowerCase().includes(query);
+        return matchCategory && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500 dark:text-slate-400 text-sm">Tidak ada lapangan yang cocok dengan pencarian Anda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(court => {
+        const mapsQuery = encodeURIComponent(`${court.name}, ${court.location}`);
+        const waNumber = formatPhoneToWA(court.phone);
+
+        return `
+          <article class="group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-slate-800">
+              <img 
+                src="${court.image}" 
+                onerror="this.onerror=null;this.src='${court.fallback}';"
+                alt="${court.name}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-brand-400 text-xs font-bold border border-white/10">
+                ${court.category}
+              </span>
+              <a href="https://maps.google.com/?q=${mapsQuery}" target="_blank" rel="noopener noreferrer" class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 hover:bg-white text-slate-900 text-[11px] font-bold shadow transition-colors">
+                Peta ↗
+              </a>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                  ${court.name}
+                </h3>
+
+                <!-- Alamat / Lokasi -->
+                <div class="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
+                  <svg class="w-4 h-4 text-brand-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span><strong class="text-slate-700 dark:text-slate-300">${court.locationLabel}:</strong> ${court.location}</span>
+                </div>
+
+                <!-- Nomor HP -->
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 text-xs">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span class="font-mono font-bold text-slate-800 dark:text-slate-200">${court.phone}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="copyTextFallback('${court.phone}', 'Nomor HP ${court.name} disalin!')" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-[11px] font-semibold">
+                      Salin
+                    </button>
+                    <a href="https://wa.me/${waNumber}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">
+                      WA
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Harga Resmi & Tombol Pilih -->
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="space-y-1">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Harga Sewa</span>
+                  ${court.priceDisplay.map(line => `
+                    <p class="text-sm font-extrabold text-slate-900 dark:text-white">${line}</p>
+                  `).join('')}
+                </div>
+
+                <button onclick="selectCourtForBooking('${court.id}')" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-600/20 transition-all active:scale-95">
+                  Hitung Tarif & Pesan
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Tabel Direktori Lengkap di Bagian Bawah
+     */
+    function renderDirectoryTable() {
+      const tbody = document.getElementById('directory-table-body');
+      tbody.innerHTML = COURTS_DATA.map(court => {
+        const waNumber = formatPhoneToWA(court.phone);
+        const mapsQuery = encodeURIComponent(`${court.name}, ${court.location}`);
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-4 px-5 font-bold text-slate-900 dark:text-white whitespace-nowrap">${court.name}</td>
+            <td class="py-4 px-5 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-400 text-xs font-bold">${court.category}</span>
+            </td>
+            <td class="py-4 px-5 text-slate-600 dark:text-slate-300 max-w-xs">${court.location}</td>
+            <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+              ${court.priceDisplay.join('<br>')}
+            </td>
+            <td class="py-4 px-5 font-mono font-bold text-slate-800 dark:text-slate-200 whitespace-nowrap">${court.phone}</td>
+            <td class="py-4 px-5 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-2">
+                <a href="https://wa.me/${waNumber}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  WhatsApp
+                </a>
+                <a href="https://maps.google.com/?q=${mapsQuery}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+                  Peta ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Filter Kategori Lapangan
+     */
+    function filterCourts(category) {
+      state.selectedFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-all';
+        }
+      });
+      renderCourts();
+    }
+
+    /**
+     * Pencarian Cepat dari Hero Section
+     */
+    function applyHeroSearch() {
+      const sport = document.getElementById('hero-sport-select').value;
+      const dateVal = document.getElementById('hero-date-input').value;
+
+      if (dateVal) {
+        state.selectedDate = dateVal;
+        document.getElementById('booking-date-input').value = dateVal;
+      }
+
+      filterCourts(sport);
+
+      if (sport !== 'all') {
+        const matchingCourt = COURTS_DATA.find(c => c.category === sport);
+        if (matchingCourt) {
+          state.selectedCourtId = matchingCourt.id;
+          document.getElementById('booking-court-select').value = matchingCourt.id;
+        }
+      }
+
+      state.selectedSlots = [];
+      handleBookingConfigChange();
+      document.getElementById('lapangan').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /**
+     * Klik tombol "Hitung Tarif & Pesan" dari Kartu Lapangan
+     */
+    function selectCourtForBooking(courtId) {
+      state.selectedCourtId = courtId;
+      state.selectedSlots = [];
+      document.getElementById('booking-court-select').value = courtId;
+      handleBookingConfigChange();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /**
+     * Isi Dropdown Pilihan Lapangan di Form Booking
+     */
+    function populateCourtDropdown() {
+      const select = document.getElementById('booking-court-select');
+      select.innerHTML = COURTS_DATA.map(c => `
+        <option value="${c.id}">${c.name} (${c.category})</option>
+      `).join('');
+      select.value = state.selectedCourtId;
+    }
+
+    /**
+     * Update Tampilan Jadwal & Ringkasan saat Lapangan/Tanggal Berubah
+     */
+    function handleBookingConfigChange() {
+      state.selectedCourtId = document.getElementById('booking-court-select').value;
+      state.selectedDate = document.getElementById('booking-date-input').value;
+
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const weekend = isWeekendDate(state.selectedDate);
+
+      document.getElementById('banner-court-type').textContent = court.category;
+      document.getElementById('banner-day-type').textContent = weekend ? 'Weekend (Sabtu/Minggu)' : 'Weekday (Senin–Jumat)';
+      document.getElementById('banner-court-name').textContent = court.name;
+      document.getElementById('banner-court-phone').textContent = court.phone;
+      document.getElementById('banner-court-location').textContent = `${court.locationLabel}: ${court.location}`;
+      document.getElementById('banner-court-price').textContent = court.priceDisplay.join(' • ');
+
+      // Sesuaikan label slot berdasarkan per jam atau per sesi
+      const slotLabel = document.getElementById('slot-section-label');
+      if (court.pricingType === 'flat_session') {
+        slotLabel.textContent = '3. Pilih Sesi Main (Tarif per Sesi)';
+      } else {
+        slotLabel.textContent = '3. Pilih Jam Main (Klik untuk Memilih)';
+      }
+
+      // Reset slot jika tipe slot berubah antara jam & sesi
+      const validSlots = court.pricingType === 'flat_session' ? SESSION_SLOTS : HOURLY_SLOTS;
+      state.selectedSlots = state.selectedSlots.filter(s => validSlots.includes(s));
+
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    /**
+     * Render Grid Slot Jam atau Sesi
+     */
+    function renderTimeSlots() {
+      const container = document.getElementById('time-slots-grid');
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const slotsList = court.pricingType === 'flat_session' ? SESSION_SLOTS : HOURLY_SLOTS;
+
+      container.innerHTML = slotsList.map(slot => {
+        const isSelected = state.selectedSlots.includes(slot);
+        const price = getSlotPrice(court, slot, state.selectedDate);
+
+        if (isSelected) {
+          return `
+            <button type="button" onclick="toggleTimeSlot('${slot}')" class="p-2.5 rounded-xl bg-brand-600 border-2 border-brand-400 text-white shadow-md shadow-brand-600/25 text-center transition-all scale-[1.02]">
+              <span class="block text-xs sm:text-sm font-extrabold">${slot}</span>
+              <span class="block text-[10px] text-brand-100">${formatRupiah(price)}</span>
+            </button>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="toggleTimeSlot('${slot}')" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 hover:border-brand-500 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-center transition-all active:scale-95">
+            <span class="block text-xs sm:text-sm font-bold">${slot}</span>
+            <span class="block text-[10px] text-slate-500 dark:text-slate-400">${formatRupiah(price)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Toggle Pilihan Slot Jam / Sesi
+     */
+    function toggleTimeSlot(slot) {
+      const idx = state.selectedSlots.indexOf(slot);
+      if (idx > -1) {
+        state.selectedSlots.splice(idx, 1);
+      } else {
+        state.selectedSlots.push(slot);
+        state.selectedSlots.sort();
+      }
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    /**
+     * Update Ringkasan Total Biaya (100% sesuai tarif resmi lapangan)
+     */
+    function updateBookingSummary() {
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+      const slotsEl = document.getElementById('summary-slots');
+      const durationEl = document.getElementById('summary-duration');
+      const totalEl = document.getElementById('summary-total');
+
+      if (state.selectedSlots.length === 0) {
+        slotsEl.textContent = 'Belum dipilih';
+        durationEl.textContent = court.pricingType === 'flat_session' ? '0 Sesi' : '0 Jam';
+        totalEl.textContent = 'Rp0';
+        return;
+      }
+
+      const unitLabel = court.pricingType === 'flat_session' ? 'Sesi' : 'Jam';
+      const suffix = court.pricingType === 'flat_session' ? '' : ' WIB';
+
+      slotsEl.textContent = state.selectedSlots.join(', ') + suffix;
+      durationEl.textContent = `${state.selectedSlots.length} ${unitLabel}`;
+
+      const grandTotal = state.selectedSlots.reduce((sum, s) => sum + getSlotPrice(court, s, state.selectedDate), 0);
+      totalEl.textContent = formatRupiah(grandTotal);
+    }
+
+    /**
+     * Submit Form Booking & Siapkan Pesan WhatsApp ke Pengelola Lapangan
+     */
+    function submitBooking(e) {
+      e.preventDefault();
+
+      if (state.selectedSlots.length === 0) {
+        showToast('Silakan pilih minimal 1 jam atau sesi main terlebih dahulu!', 'error');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const notes = document.getElementById('booking-notes').value.trim();
+      const court = COURTS_DATA.find(c => c.id === state.selectedCourtId) || COURTS_DATA[0];
+
+      const total = state.selectedSlots.reduce((sum, s) => sum + getSlotPrice(court, s, state.selectedDate), 0);
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const bookingCode = `PC-GP-${randomNum}`;
+      const suffix = court.pricingType === 'flat_session' ? '' : ' WIB';
+      const formattedSlots = state.selectedSlots.join(', ') + suffix;
+
+      const newBooking = {
+        code: bookingCode,
+        courtId: court.id,
+        courtName: court.name,
+        category: court.category,
+        managerPhone: court.phone,
+        date: state.selectedDate,
+        slots: [...state.selectedSlots],
+        formattedSlots: formattedSlots,
+        customerName: name,
+        customerPhone: phone,
+        notes: notes,
+        total: total
+      };
+
+      state.bookings.unshift(newBooking);
+      saveBookingsToStorage();
+      updateHistoryBadge();
+
+      // Susun pesan WhatsApp terstruktur untuk pengelola lapangan
+      const waMessageLines = [
+        `Halo pengelola *${court.name}*, saya ingin reservasi lapangan melalui PlayCourt Gunungpati:`,
+        ``,
+        `• Kode Referensi: *${bookingCode}*`,
+        `• Lapangan: *${court.name}* (${court.category})`,
+        `• Tanggal Main: *${state.selectedDate}*`,
+        `• Pilihan Waktu: *${formattedSlots}*`,
+        `• Nama Pemesan / Tim: *${name}*`,
+        `• No. HP Pemesan: ${phone}`,
+        `• Estimasi Tarif: *${formatRupiah(total)}*`,
+        notes ? `• Catatan: ${notes}` : null,
+        ``,
+        `Mohon konfirmasi ketersediaan jadwal tersebut. Terima kasih.`
+      ].filter(Boolean).join('\n');
+
+      state.lastWhatsappText = waMessageLines;
+      const waUrl = `https://wa.me/${formatPhoneToWA(court.phone)}?text=${encodeURIComponent(waMessageLines)}`;
+
+      // Isi Modal Konfirmasi
+      document.getElementById('modal-booking-code').textContent = newBooking.code;
+      document.getElementById('modal-customer').textContent = `${newBooking.customerName} (${newBooking.customerPhone})`;
+      document.getElementById('modal-court').textContent = newBooking.courtName;
+      document.getElementById('modal-manager-phone').textContent = newBooking.managerPhone;
+      document.getElementById('modal-date').textContent = newBooking.date;
+      document.getElementById('modal-slots').textContent = newBooking.formattedSlots;
+      document.getElementById('modal-total').textContent = formatRupiah(newBooking.total);
+      document.getElementById('modal-wa-link').href = waUrl;
+
+      document.getElementById('ticket-modal').classList.remove('hidden');
+
+      // Reset form
+      state.selectedSlots = [];
+      document.getElementById('booking-form').reset();
+      handleBookingConfigChange();
+      showToast('Ringkasan booking berhasil dibuat!');
+    }
+
+    /**
+     * Manajemen Modal & Clipboard
+     */
+    function closeTicketModal() {
+      document.getElementById('ticket-modal').classList.add('hidden');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Gagal menyalin teks', 'error');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function copyBookingSummary() {
+      if (state.lastWhatsappText) {
+        copyTextFallback(state.lastWhatsappText, 'Format pesan booking berhasil disalin!');
+      }
+    }
+
+    /**
+     * Penyimpanan LocalStorage Riwayat Booking
+     */
+    function saveBookingsToStorage() {
+      try {
+        localStorag
